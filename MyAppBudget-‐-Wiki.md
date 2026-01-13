@@ -77,7 +77,8 @@ data class Transaction(
     val category: String,
     val date: Long,
     val type: String // "income" nebo "expense"
-) ```
+) 
+```
 
 b) BudgetDao.kt (Data Access Object)
 
@@ -96,7 +97,8 @@ interface BudgetDao {
 
     @Query("SELECT * FROM transactions ORDER BY date DESC")
     fun getAllTransactions(): Flow<List<Transaction>>
-} ```
+} 
+```
 
 c) AppDatabase.kt
 
@@ -128,7 +130,8 @@ abstract class AppDatabase : RoomDatabase() {
             }
         }
     }
-} ```
+} 
+```
 
 ## 3) Nastavení uživatelských preferencí (DataStore)
 
@@ -144,7 +147,8 @@ import androidx.datastore.preferences.core.stringPreferencesKey
 object UserPreferencesKeys {
     val CURRENCY_SYMBOL = stringPreferencesKey("currency_symbol")
     val MONTHLY_LIMIT = intPreferencesKey("monthly_limit")
-} ```
+} 
+```
 
 b) DataStoreModule.kt
 
@@ -186,7 +190,8 @@ class UserPreferencesRepository(private val context: Context) {
     val monthlyLimitFlow: Flow<Int> = dataStore.data.map { prefs ->
         prefs[UserPreferencesKeys.MONTHLY_LIMIT] ?: 20000 // Výchozí hodnota
     }
-}```
+}
+```
 
 ## 4) Vytvoření ViewModel a Repository
 
@@ -209,7 +214,8 @@ class TransactionRepository(private val budgetDao: BudgetDao) {
     suspend fun delete(transaction: Transaction) {
         budgetDao.deleteTransaction(transaction)
     }
-} ```
+} 
+```
 
 b) TransactionViewModel.kt
 
@@ -237,7 +243,8 @@ class TransactionViewModel(application: Application) : AndroidViewModel(applicat
     fun delete(transaction: Transaction) = viewModelScope.launch {
         repository.delete(transaction)
     }
-} ```
+} 
+```
 
 ## 5) Tvorba uživatelského rozhraní (Layout XML a Fragmenty)
 
@@ -453,7 +460,8 @@ a) fragment_add_edit_transaction.xml
             app:layout_constraintEnd_toEndOf="parent"/>
 
     </androidx.constraintlayout.widget.ConstraintLayout>
-</ScrollView> ```
+</ScrollView> 
+```
 
 b) Fragment AddEditTransactionFragment.kt
 
@@ -522,7 +530,8 @@ class AddEditTransactionFragment : Fragment() {
         super.onDestroyView()
         _binding = null
     }
-} ```
+} 
+```
 
 Tímto způsobem můžete postupně vytvořit všechny obrazovky a funkce vaší aplikace. Tento návod pokrývá základy. Další kroky by zahrnovaly vytvoření DashboardFragment pro zobrazení přehledu, TransactionListFragment pro seznam transakcí a nastavení navigace v nav_graph.xml.
 
