@@ -12,7 +12,7 @@ Následující kroky vás provedou tvorbou aplikace od začátku.
 ## 1) Nastavení projektu a závislostí
 Nejprve je potřeba nastavit build.gradle.kts soubor v modulu app. Ujistěte se, že máte povolený viewBinding a přidejte potřebné závislosti.
 
-`// Váš app/build.gradle.kts
+// Váš app/build.gradle.kts
 
 plugins {id("com.android.application")
     id("org.jetbrains.kotlin.android")
@@ -52,7 +52,7 @@ dependencies {
 
     // Knihovna pro grafy
     implementation("com.github.PhilJay:MPAndroidChart:v3.1.0")
-}`
+}
 
 Po úpravě souboru klikněte na Sync Now.
 
