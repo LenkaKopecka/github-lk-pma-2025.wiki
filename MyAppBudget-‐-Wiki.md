@@ -64,7 +64,7 @@ a) Entita Transaction.kt
 
 Tato datová třída reprezentuje jednu transakci v databázi.
 
-`import androidx.room.Entity
+``` import androidx.room.Entity
 import androidx.room.PrimaryKey
 
 @Entity(tableName = "transactions")
@@ -76,13 +76,13 @@ data class Transaction(
     val category: String,
     val date: Long,
     val type: String // "income" nebo "expense"
-)`
+) ```
 
 b) BudgetDao.kt (Data Access Object)
 
 Toto rozhraní definuje, jaké operace můžeme s databází provádět (vkládání, mazání, výběr dat).
 
-`import androidx.room.*
+``` import androidx.room.*
 import kotlinx.coroutines.flow.Flow
 
 @Dao
@@ -95,13 +95,13 @@ interface BudgetDao {
 
     @Query("SELECT * FROM transactions ORDER BY date DESC")
     fun getAllTransactions(): Flow<List<Transaction>>
-}`
+} ```
 
 c) AppDatabase.kt
 
 Tato třída inicializuje a vytváří samotnou databázi.
 
-`import android.content.Context
+``` import android.content.Context
 import androidx.room.Database
 import androidx.room.Room
 import androidx.room.RoomDatabase
@@ -127,7 +127,7 @@ abstract class AppDatabase : RoomDatabase() {
             }
         }
     }
-}`
+} ```
 
 ## 3) Nastavení uživatelských preferencí (DataStore)
 
@@ -137,28 +137,28 @@ a) UserPreferencesKeys.kt
 
 Definuje klíče pro hodnoty, které chceme ukládat.
 
-`import androidx.datastore.preferences.core.intPreferencesKey
+``` import androidx.datastore.preferences.core.intPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
 
 object UserPreferencesKeys {
     val CURRENCY_SYMBOL = stringPreferencesKey("currency_symbol")
     val MONTHLY_LIMIT = intPreferencesKey("monthly_limit")
-}`
+} ```
 
 b) DataStoreModule.kt
 
 Vytvoří globálně dostupnou instanci DataStore.
 
-`import android.content.Context
+``` import android.content.Context
 import androidx.datastore.preferences.preferencesDataStore
 
-val Context.settingsDataStore by preferencesDataStore("settings")`
+val Context.settingsDataStore by preferencesDataStore("settings")```
 
 c) UserPreferencesRepository.kt
 
 Třída pro bezpečnou a čistou práci s DataStore.
 
-`import android.content.Context
+``` import android.content.Context
 import androidx.datastore.preferences.core.edit
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
@@ -185,7 +185,7 @@ class UserPreferencesRepository(private val context: Context) {
     val monthlyLimitFlow: Flow<Int> = dataStore.data.map { prefs ->
         prefs[UserPreferencesKeys.MONTHLY_LIMIT] ?: 20000 // Výchozí hodnota
     }
-}`
+}```
 
 ## 4) Vytvoření ViewModel a Repository
 
@@ -195,7 +195,7 @@ a) TransactionRepository.kt
 
 Zprostředkovává komunikaci mezi ViewModel a zdroji dat (Room databáze).
 
-`import kotlinx.coroutines.flow.Flow
+``` import kotlinx.coroutines.flow.Flow
 
 class TransactionRepository(private val budgetDao: BudgetDao) {
 
@@ -208,13 +208,13 @@ class TransactionRepository(private val budgetDao: BudgetDao) {
     suspend fun delete(transaction: Transaction) {
         budgetDao.deleteTransaction(transaction)
     }
-}`
+} ```
 
 b) TransactionViewModel.kt
 
 Obsahuje business logiku a data pro UI. Přežívá změny konfigurace (např. otočení obrazovky).
 
-`import android.app.Application
+``` import android.app.Application
 import androidx.lifecycle.*
 import kotlinx.coroutines.launch
 
@@ -236,7 +236,7 @@ class TransactionViewModel(application: Application) : AndroidViewModel(applicat
     fun delete(transaction: Transaction) = viewModelScope.launch {
         repository.delete(transaction)
     }
-}`
+} ```
 
 ## 5) Tvorba uživatelského rozhraní (Layout XML a Fragmenty)
 
@@ -244,7 +244,7 @@ Nyní se zaměříme na to, co uživatel uvidí.
 
 a) fragment_add_edit_transaction.xml
 
-`<?xml version="1.0" encoding="utf-8"?>
+``` <?xml version="1.0" encoding="utf-8"?>
 <ScrollView
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
@@ -452,13 +452,13 @@ a) fragment_add_edit_transaction.xml
             app:layout_constraintEnd_toEndOf="parent"/>
 
     </androidx.constraintlayout.widget.ConstraintLayout>
-</ScrollView>`
+</ScrollView> ```
 
 b) Fragment AddEditTransactionFragment.kt
 
 Tento fragment bude obsluhovat logiku pro layout výše.
 
-`import android.os.Bundle
+``` import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -521,7 +521,7 @@ class AddEditTransactionFragment : Fragment() {
         super.onDestroyView()
         _binding = null
     }
-}`
+} ```
 
 Tímto způsobem můžete postupně vytvořit všechny obrazovky a funkce vaší aplikace. Tento návod pokrývá základy. Další kroky by zahrnovaly vytvoření DashboardFragment pro zobrazení přehledu, TransactionListFragment pro seznam transakcí a nastavení navigace v nav_graph.xml.
 
