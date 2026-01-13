@@ -52,8 +52,8 @@ dependencies {
 
     // Knihovna pro grafy
     implementation("com.github.PhilJay:MPAndroidChart:v3.1.0")
-}
-```
+} ```
+
 
 Po úpravě souboru klikněte na Sync Now.
 
