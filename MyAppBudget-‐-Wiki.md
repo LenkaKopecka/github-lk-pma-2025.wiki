@@ -3,9 +3,9 @@ Vítejte na wiki stránce projektu MyAppBudget. Tento dokument slouží jako pr�
 # Co aplikace dělá?
 **MyAppBudget** je aplikace pro Android, která uživatelům umožňuje sledovat jejich příjmy a výdaje. Uživatelé mohou:
 * Zaznamenávat nové transakce (příjmy i výdaje).
-*Přiřazovat transakce ke kategoriím.
-*Prohlížet si historii svých transakcí.
-*Nastavit si měsíční rozpočtový limit.Aplikace je postavena na moderních Android technologiích, jako jsou Kotlin, MVVM architektura, Coroutines, Flow, Room pro databázi a Jetpack DataStore pro uživatelská nastavení.
+* Přiřazovat transakce ke kategoriím.
+* Prohlížet si historii svých transakcí.
+* Nastavit si měsíční rozpočtový limit.Aplikace je postavena na moderních Android technologiích, jako jsou Kotlin, MVVM architektura, Coroutines, Flow, Room pro databázi a Jetpack DataStore pro uživatelská nastavení.
 
 # Jak si aplikaci naprogramovat
 Následující kroky vás provedou tvorbou aplikace od začátku.
